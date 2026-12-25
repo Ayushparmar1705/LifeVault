@@ -1,0 +1,15 @@
+services:
+  identity-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lifevault-identity-service
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-preprod}
+      SERVER_PORT: 8081
+      DB_URL: jdbc:postgresql://${PGHOST:?Set PGHOST in .env}/${PGDATABASE:?Set PGDATABASE in .env}?sslmode=${PGSSLMODE:-require}
+      DB_USERNAME: ${PGUSER:?Set PGUSER in .env}
+      DB_PASSWORD: ${PGPASSWORD:?Set PGPASSWORD in .env}
+    ports:
+      - "8081:8081"
